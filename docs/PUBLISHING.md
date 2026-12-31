@@ -9,7 +9,7 @@
   - 索引地址：`https://raw.githubusercontent.com/zxyakusoku/dsh-pagepin/main/market/index.json`
   - 固定到插件代码提交（`source.commit`）；索引文件本身在代码提交之后单独提交，见 `market/index.json`
   - 目前索引使用 GitHub Git 源；npm 包作为独立分发渠道同时可用
-- npm：已发布 [`dsh-pagepin@0.1.1`](https://www.npmjs.com/package/dsh-pagepin)
+- npm：已发布 [`dsh-pagepin@0.1.1`](https://www.npmjs.com/package/dsh-pagepin)（当前 `latest`）
   - registry：`https://registry.npmjs.org`
   - tarball：`https://registry.npmjs.org/dsh-pagepin/-/dsh-pagepin-0.1.1.tgz`
   - 已验证 `npm install dsh-pagepin@0.1.1 --registry=https://registry.npmjs.org` 可安装
@@ -39,7 +39,7 @@ $env:ELECTRON_RUN_AS_NODE = '1'
    npm publish --registry=https://registry.npmjs.org --access public
    ```
 
-   如账号已开启 2FA，按提示追加 `--otp=123456`。首次发布或新包可能需要几分钟后台处理；期间 registry 可能出现 `0.0.0-stage` 占位版本，处理完成后正式版本才会出现。`0.1.0` 首次发布约 6 分钟后生效；`0.1.1` 是 README 与 npm 元数据更新。
+   如账号已开启 2FA，按提示追加 `--otp=123456`。首次发布或新包可能需要几分钟后台处理；期间 registry 可能出现 `0.0.0-stage` 占位版本，处理完成后正式版本才会出现。`0.1.0` 首次发布约 6 分钟后生效；`0.1.1` 是 README 与 npm 元数据更新，发布后约 5 分钟生效。
 6. `npm pack --ignore-scripts` 生成 `dsh-pagepin-0.1.1.tgz`，在 GitHub 创建 Release 并上传附件。
 7. 用 Release 对应的完整 commit SHA 与发布时间更新 `market/index.json`：
    - `versions[0].version`、`publishTimestamp`（Unix 秒）、`source.commit`；
