@@ -41,11 +41,11 @@
       "versions": [
         {
           "version": "0.1.0",
-          "publishTimestamp": 1798687162,
+          "publishTimestamp": 1798687299,
           "source": {
             "type": "git",
             "url": "https://github.com/zxyakusoku/dsh-pagepin",
-            "commit": "0032008b8bd53041d4324bee9f3785715879ec16"
+            "commit": "ae1e256b3196de4e11178d5af5f73d19434bc641"
           },
           "engines": {
             "dsh": ">=0.4.1-alpha.1"
