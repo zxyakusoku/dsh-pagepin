@@ -1,0 +1,7 @@
+url: https://github.com/zxyakusoku/dsh-pagepin
+name: zxyakusoku/dsh-pagepin
+category: browser
+icon: https://raw.githubusercontent.com/zxyakusoku/dsh-pagepin/main/assets/icon-180.png
+description:
+  en: Annotate elements, regions, and selected text in DSH Desktop's sidebar browser, with each comment becoming a composer quote and structured context for the agent.
+  zh: 在 DSH Desktop 内置右侧浏览器里点选元素、框选区域或划选文字，每条批注立即成为聊天框引用，并把结构化上下文交给 Agent。

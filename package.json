@@ -46,7 +46,8 @@
     "test:unit": "node --test tests/unit.test.mjs",
     "test:host": "node --test tests/host.test.mjs",
     "test:guest": "node tests/guest.e2e.mjs",
-    "preview": "node scripts/serve-fixture.mjs demo 8791"
+    "preview": "node scripts/serve-fixture.mjs demo 8791",
+    "validate:market": "node scripts/validate-market.mjs"
   },
   "devDependencies": {
     "esbuild": "^0.28.2",
