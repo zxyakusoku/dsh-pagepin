@@ -1,6 +1,6 @@
 {
   "name": "dsh-pagepin",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": false,
   "description": "Codex-style webpage annotation mode for DSH Desktop's built-in sidebar browser.",
   "type": "module",

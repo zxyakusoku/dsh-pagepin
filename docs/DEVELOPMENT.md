@@ -105,13 +105,13 @@ npm run preview      # http://127.0.0.1:8791/index.html
 
 ## 发布方式
 
-- **GitHub**：[zxyakusoku/dsh-pagepin](https://github.com/zxyakusoku/dsh-pagepin)。推送 `main` 与 `v0.1.0` tag，Release 附带 `dsh-pagepin-0.1.0.tgz`（由 `npm pack --ignore-scripts` 生成）。
+- **GitHub**：[zxyakusoku/dsh-pagepin](https://github.com/zxyakusoku/dsh-pagepin)。推送 `main` 与 `v0.1.1` tag，Release 附带 `dsh-pagepin-0.1.1.tgz`（由 `npm pack --ignore-scripts` 生成）。
 - **DSH 自定义插件索引**：`market/index.json`（format 1）通过 GitHub raw 托管，固定到 Release 对应的完整 commit SHA；用户可在 DSH 的「发现」里添加：
 
   ```text
   https://raw.githubusercontent.com/zxyakusoku/dsh-pagepin/main/market/index.json
   ```
 
-- **npm**：当前环境没有 npm 登录凭据，尚未发布；`package.json` 已具备公开发布所需元数据，后续 `npm login && npm publish` 即可。
+- **npm**：已发布 [`dsh-pagepin@0.1.1`](https://www.npmjs.com/package/dsh-pagepin)（registry 为 `https://registry.npmjs.org`）。首次发布经 npm 后台处理约 6 分钟后生效；账号未开启 2FA，发布使用了短期 bypass-2FA granular token。后续版本建议开启 2FA 或配置 Trusted Publishing。
 - **社区目录**（[awesome-dsh-plugin](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin)）：规则要求仓库创建满 1 天；创建满 1 天后可提交 `data/plugins/zxyakusoku__dsh-pagepin.yml`（草稿见 [market/awesome-dsh-plugin-entry.yml](../market/awesome-dsh-plugin-entry.yml)）。
 - 发布流程与校验命令见 [docs/PUBLISHING.md](PUBLISHING.md)。

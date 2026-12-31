@@ -3,12 +3,16 @@
 ## 已发布内容
 
 - GitHub 仓库：[zxyakusoku/dsh-pagepin](https://github.com/zxyakusoku/dsh-pagepin)
-- Release：[v0.1.0](https://github.com/zxyakusoku/dsh-pagepin/releases/tag/v0.1.0)
-  - 附件：`dsh-pagepin-0.1.0.tgz`（`npm pack --ignore-scripts` 生成；SHA256 见 Release 页面与 `release/RELEASE_NOTES.md`）
+- Release：[v0.1.1](https://github.com/zxyakusoku/dsh-pagepin/releases/tag/v0.1.1)
+  - 附件：`dsh-pagepin-0.1.1.tgz`（`npm pack --ignore-scripts` 生成；SHA256 见 Release 页面与 `release/RELEASE_NOTES.md`）
 - DSH 自定义插件索引（format 1）：`market/index.json`
   - 索引地址：`https://raw.githubusercontent.com/zxyakusoku/dsh-pagepin/main/market/index.json`
   - 固定到插件代码提交（`source.commit`）；索引文件本身在代码提交之后单独提交，见 `market/index.json`
-- npm：**尚未发布**（当前环境没有 npm 登录凭据）。
+  - 目前索引使用 GitHub Git 源；npm 包作为独立分发渠道同时可用
+- npm：已发布 [`dsh-pagepin@0.1.1`](https://www.npmjs.com/package/dsh-pagepin)
+  - registry：`https://registry.npmjs.org`
+  - tarball：`https://registry.npmjs.org/dsh-pagepin/-/dsh-pagepin-0.1.1.tgz`
+  - 已验证 `npm install dsh-pagepin@0.1.1 --registry=https://registry.npmjs.org` 可安装
 
 ## 校验自定义索引
 
@@ -29,12 +33,35 @@ $env:ELECTRON_RUN_AS_NODE = '1'
 2. `npm install` 同步 `package-lock.json`，`npm run build` 重新生成 `client.js`。
 3. `npm test` 全部通过；确认 `git diff -- client.js` 无未提交变化。
 4. 提交并推送 `main`，创建并推送 tag（如 `v0.1.1`）。
-5. `npm pack --ignore-scripts` 生成 `dsh-pagepin-0.1.1.tgz`，在 GitHub 创建 Release 并上传附件。
-6. 用 Release 对应的完整 commit SHA 与发布时间更新 `market/index.json`：
+5. 发布到 npm：
+
+   ```powershell
+   npm publish --registry=https://registry.npmjs.org --access public
+   ```
+
+   如账号已开启 2FA，按提示追加 `--otp=123456`。首次发布或新包可能需要几分钟后台处理；期间 registry 可能出现 `0.0.0-stage` 占位版本，处理完成后正式版本才会出现。`0.1.0` 首次发布约 6 分钟后生效；`0.1.1` 是 README 与 npm 元数据更新。
+6. `npm pack --ignore-scripts` 生成 `dsh-pagepin-0.1.1.tgz`，在 GitHub 创建 Release 并上传附件。
+7. 用 Release 对应的完整 commit SHA 与发布时间更新 `market/index.json`：
    - `versions[0].version`、`publishTimestamp`（Unix 秒）、`source.commit`；
    - 若版本范围变化，同步 `engines.dsh` 与 `package.json`。
-7. 重新运行校验，提交并推送 `market/index.json`。索引在 `main` 上即可被用户读取；版本固定到 Release commit，不受后续 `main` 改动影响。
-8. 在干净的 DSH profile 中分别验证：自定义索引安装、`github:zxyakusoku/dsh-pagepin#vX.Y.Z` 安装、Release tarball 安装，以及停用/卸载。
+8. 重新运行校验，提交并推送 `market/index.json`。索引在 `main` 上即可被用户读取；版本固定到 Release commit，不受后续 `main` 改动影响。
+9. 在干净的 DSH profile 中分别验证：自定义索引安装、`github:zxyakusoku/dsh-pagepin#vX.Y.Z` 安装、npm 精确版本安装、Release tarball 安装，以及停用/卸载。
+
+## npm 发布说明
+
+- 本机 `.npmrc` 默认 registry 是 `https://registry.npmmirror.com`（只读镜像）。发布和查询 npm 官方源时必须显式加 `--registry=https://registry.npmjs.org`，或先登录官方源。
+- 账号 `zxyakusoku` 当前未开启 2FA。npm 现在要求发布时使用 2FA 或开启 “Bypass 2FA” 的 granular access token；本次 `0.1.0` 首次发布和 `0.1.1` 更新使用的是 7 天有效、可发布所有包的短期 token（发布后已写入用户 `.npmrc`，不会进入仓库）。
+- npm 已提示：**bypass 2FA token 将在 2027 年 1 月被撤销**。后续版本建议：
+  - 在 npm 账号开启 2FA（authenticator app / passkey），发布时用 `--otp`；或
+  - 在 npmjs.com 配置 **Trusted Publishing**（GitHub Actions OIDC），由工作流发布，不在本机保存长期 token。
+- 发布成功后可用以下命令确认：
+
+  ```powershell
+  npm view dsh-pagepin version --registry=https://registry.npmjs.org
+  npm view dsh-pagepin dist.tarball --registry=https://registry.npmjs.org
+  ```
+
+- `market/index.json` 当前仍指向 GitHub commit（已验证）；npm 版本是额外渠道。若要把索引源切换为 npm，需把版本的 `source` 改为 `{ "type": "npm" }` 并验证 DSH 能解析 `dsh-pagepin@<version>`（刚发布的版本可能需要固定版本号，避开 pnpm 的 24 小时发布年龄策略）。
 
 ## 提交到社区目录（awesome-dsh-plugin）
 
@@ -59,14 +86,3 @@ Copy-Item '<本仓库>\market\awesome-dsh-plugin-entry.yml' 'data/plugins\zxyaku
 ```
 
 社区目录当前以 `awesome-dsh-plugin` 的贡献规则为准；若维护者调整规则，以仓库最新说明为准。
-
-## npm 发布（可选）
-
-`package.json` 已包含 `name`、`version`、`license`、`repository`、`homepage`、`bugs`、`files` 与 `dsh` 字段。具备 npm 凭据后：
-
-```powershell
-npm login
-npm publish --access public
-```
-
-发布后可在 `market/index.json` 增加或替换为 `source: { "type": "npm" }` 的版本条目。

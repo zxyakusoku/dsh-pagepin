@@ -6,7 +6,7 @@
 
 **在 DSH Desktop 的内置侧边浏览器里，像 Codex 一样标注网页**
 
-[![GitHub release](https://img.shields.io/github/v/release/zxyakusoku/dsh-pagepin?label=release&color=4d6bfe)](https://github.com/zxyakusoku/dsh-pagepin/releases) ![DSH 0.4.1-alpha.1+](https://img.shields.io/badge/DSH-0.4.1--alpha.1%2B-4d6bfe) ![status-alpha](https://img.shields.io/badge/status-alpha-orange) [![MIT](https://img.shields.io/badge/license-MIT-2ea44f)](LICENSE)
+[![npm](https://img.shields.io/npm/v/dsh-pagepin?label=npm&color=cb3837)](https://www.npmjs.com/package/dsh-pagepin) [![GitHub release](https://img.shields.io/github/v/release/zxyakusoku/dsh-pagepin?label=release&color=4d6bfe)](https://github.com/zxyakusoku/dsh-pagepin/releases) ![DSH 0.4.1-alpha.1+](https://img.shields.io/badge/DSH-0.4.1--alpha.1%2B-4d6bfe) ![status-alpha](https://img.shields.io/badge/status-alpha-orange) [![MIT](https://img.shields.io/badge/license-MIT-2ea44f)](LICENSE)
 
 [English](README.md) · 中文
 
@@ -54,8 +54,9 @@
 
 ### 其他安装方式
 
-- **GitHub 标签**：在 **插件 → 添加插件 → 安装第三方插件** 中填 `github:zxyakusoku/dsh-pagepin#v0.1.0`。
-- **Release 附件**：从 [v0.1.0 Release](https://github.com/zxyakusoku/dsh-pagepin/releases/tag/v0.1.0) 下载 `dsh-pagepin-0.1.0.tgz`，作为本地 tarball 安装。
+- **npm**：在同一个插件安装入口填 `dsh-pagepin@0.1.1`。包已发布为 [`dsh-pagepin`](https://www.npmjs.com/package/dsh-pagepin)；如果 DSH 暂时解析不到不带版本号的包名，固定版本号即可。
+- **GitHub 标签**：在 **插件 → 添加插件 → 安装第三方插件** 中填 `github:zxyakusoku/dsh-pagepin#v0.1.1`。
+- **Release 附件**：从 [v0.1.1 Release](https://github.com/zxyakusoku/dsh-pagepin/releases/tag/v0.1.1) 下载 `dsh-pagepin-0.1.1.tgz`，作为本地 tarball 安装。
 - **本地源码**：`git clone` 后执行 `npm install`、`npm run build`，再把仓库根目录添加为本地插件目录。
 
 包内没有安装脚本，也没有运行时依赖；构建产物 `client.js` 已提交。
@@ -129,8 +130,9 @@ DSH Desktop
 
 | PagePin | DSH Desktop | 验证范围 |
 | --- | --- | --- |
-| **0.1.0** | **0.4.1-alpha.1** | 5 个格式化/校验单测；6 个宿主侧运行时测试（引用投递、会话隔离、写入失败重试、优先 `insertQuote`、指针快捷键转发）；13 组 Playwright 页面运行时 E2E；真实 Desktop 冒烟验证右击入口与编辑器；引用写入由宿主运行时测试与 DSH `InputActions.insertQuote` 源码核对（未截取真实 DSH 引用态截图） |
+| **0.1.1** | **0.4.1-alpha.1** | 5 个格式化/校验单测；6 个宿主侧运行时测试（引用投递、会话隔离、写入失败重试、优先 `insertQuote`、指针快捷键转发）；13 组 Playwright 页面运行时 E2E；真实 Desktop 冒烟验证右击入口与编辑器；引用写入由宿主运行时测试与 DSH `InputActions.insertQuote` 源码核对（未截取真实 DSH 引用态截图） |
 
+- 0.1.1 相对 0.1.0 只更新了 README 与 npm 元数据，插件代码和测试未变。
 - 目前只在 DSH 0.4.1-alpha.1 上测试过。插件依赖侧边栏 `<webview>` 与 composer `inputActions` 内部接口，DSH 升级后需要回归。
 - 真实 DSH 截图含作者本机工作区与对话列表，未随仓库发布；README 中的截图由 Playwright 测试套件生成。
 - 深色主题已在独立页面用 DSH 深色令牌验证（`research/screenshots/guest-08-dark.png`）；真实 DSH 深色主题截图仍待补。
@@ -144,7 +146,7 @@ DSH Desktop
 - **不支持分栏多浏览器**：只标注单个可见的侧边栏浏览器。PDF 预览、Artifact、跨域 iframe 内容、页面自身 Shadow DOM 内的元素不在支持范围。
 - **编辑器里的未保存文字不持久化**：导航或刷新会丢失尚未加入聊天框的文字；已进入聊天框的引用随聊天框草稿保留。
 - **不拦截 `beforeunload`**：导航、刷新和地址栏跳转不会被拦截。
-- **分发方式**：通过 GitHub Release 与 DSH 自定义插件索引分发，尚未发布到 npm。社区目录条目已准备好，但仓库创建未满 1 天，暂时不能提交。
+- **分发方式**：通过 GitHub Release、DSH 自定义插件索引与 npm（`dsh-pagepin`）分发。社区目录条目已准备好，但仓库创建未满 1 天，暂时不能提交。
 
 ## 仓库结构
 
