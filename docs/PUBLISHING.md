@@ -4,11 +4,10 @@
 
 - GitHub 仓库：[zxyakusoku/dsh-pagepin](https://github.com/zxyakusoku/dsh-pagepin)
 - Release：[v0.1.0](https://github.com/zxyakusoku/dsh-pagepin/releases/tag/v0.1.0)
-  - 附件：`dsh-pagepin-0.1.0.tgz`（`npm pack --ignore-scripts` 生成）
-  - SHA256：`e3f41d26e5f4f7515c0f44244d283bf88ef5ac50b1d1786aa8f04cbb39ba5b1d`
+  - 附件：`dsh-pagepin-0.1.0.tgz`（`npm pack --ignore-scripts` 生成；SHA256 见 Release 页面与 `release/RELEASE_NOTES.md`）
 - DSH 自定义插件索引（format 1）：`market/index.json`
   - 索引地址：`https://raw.githubusercontent.com/zxyakusoku/dsh-pagepin/main/market/index.json`
-  - 固定到 Release 对应提交：`3246bd32626ca150783039ed0c4bc922c33cf87a`
+  - 固定到插件代码提交（`source.commit`）；索引文件本身在代码提交之后单独提交，见 `market/index.json`
 - npm：**尚未发布**（当前环境没有 npm 登录凭据）。
 
 ## 校验自定义索引

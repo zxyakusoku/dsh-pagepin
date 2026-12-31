@@ -1,6 +1,6 @@
 # PagePin 开发与项目说明
 
-> 用户安装与使用说明见 [README.md](../README.md)。本文件记录项目背景、仓库结构、开发测试、验证证据、与 Codex 桌面版的差异，以及发布方式。
+> 用户安装与使用说明见 [README.zh.md](../README.zh.md)（[English](../README.md)）。本文件记录项目背景、仓库结构、开发测试、验证证据、与 Codex 桌面版的差异，以及发布方式。
 
 ## 这是什么
 
@@ -37,6 +37,7 @@
 
 ```text
 .
+├── README.md / README.zh.md  # 英文 / 中文用户说明
 ├── package.json              # 插件清单（dsh.bundle + dsh.client）与开发脚本
 ├── package-lock.json
 ├── cordis.patch.yml          # 插入 dsh-pagepin 行
