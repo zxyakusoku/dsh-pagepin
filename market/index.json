@@ -1,0 +1,57 @@
+{
+  "format": 1,
+  "title": {
+    "en": "PagePin",
+    "zh": "PagePin"
+  },
+  "description": {
+    "en": "Codex-style webpage annotation for DSH Desktop's built-in sidebar browser.",
+    "zh": "DSH Desktop 内置右侧浏览器的 Codex 式网页标注插件。"
+  },
+  "metadata": {
+    "categories": {
+      "browser": {
+        "title": {
+          "en": "Browser",
+          "zh": "浏览器"
+        }
+      }
+    }
+  },
+  "plugins": [
+    {
+      "name": "dsh-pagepin",
+      "title": {
+        "en": "PagePin — webpage annotation",
+        "zh": "PagePin 网页标注"
+      },
+      "description": {
+        "en": "Annotate elements, regions, or text in DSH's sidebar browser; each comment becomes a composer quote and sends structured context to the agent.",
+        "zh": "在 DSH 右侧浏览器里点选元素、框选区域或划选文字；每条批注立即成为聊天框引用，并把结构化上下文交给 Agent。"
+      },
+      "icon": "icon.svg",
+      "author": "zxyakusoku",
+      "homepage": "https://github.com/zxyakusoku/dsh-pagepin#readme",
+      "repository": {
+        "url": "https://github.com/zxyakusoku/dsh-pagepin"
+      },
+      "metadata": {
+        "category": "browser"
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1798687162,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/zxyakusoku/dsh-pagepin",
+            "commit": "0032008b8bd53041d4324bee9f3785715879ec16"
+          },
+          "engines": {
+            "dsh": ">=0.4.1-alpha.1"
+          }
+        }
+      ]
+    }
+  ]
+}
