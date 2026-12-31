@@ -1,0 +1,7 @@
+node_modules/
+tests/.artifacts/
+research/_artifacts/
+*.log
+*.tgz
+release/
+.DS_Store

@@ -1,0 +1,67 @@
+{
+  "name": "dsh-pagepin",
+  "version": "0.1.0",
+  "private": false,
+  "description": "Codex-style webpage annotation mode for DSH Desktop's built-in sidebar browser.",
+  "type": "module",
+  "license": "MIT",
+  "author": "zxyakusoku",
+  "homepage": "https://github.com/zxyakusoku/dsh-pagepin#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zxyakusoku/dsh-pagepin.git"
+  },
+  "bugs": {
+    "url": "https://github.com/zxyakusoku/dsh-pagepin/issues"
+  },
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "annotation",
+    "browser",
+    "pagepin"
+  ],
+  "engines": {
+    "dsh": ">=0.4.1-alpha.1"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale",
+    "icon.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "node scripts/build-plugin.mjs",
+    "test": "node --test tests/unit.test.mjs tests/host.test.mjs && node tests/guest.e2e.mjs",
+    "test:unit": "node --test tests/unit.test.mjs",
+    "test:host": "node --test tests/host.test.mjs",
+    "test:guest": "node tests/guest.e2e.mjs",
+    "preview": "node scripts/serve-fixture.mjs demo 8791"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "playwright-core": "^1.66.1"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  }
+}

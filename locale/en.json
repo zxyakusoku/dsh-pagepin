@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "PagePin annotations",
+    "description": "Enter a Codex-style annotation mode in DSH's built-in sidebar browser: hover elements for metadata, annotate elements, regions, or text, then add structured context to the current chat draft.",
+    "detail": "README.md"
+  }
+}

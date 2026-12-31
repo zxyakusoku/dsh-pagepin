@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "PagePin 网页标注",
+    "description": "在 DSH 内置右侧浏览器里进入 Codex 式标注模式：悬停元素看元数据，点选元素、拖拽框选区域或划选文字写批注，再把结构化上下文加入当前对话草稿。",
+    "detail": "README.md"
+  }
+}

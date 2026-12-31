@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Northstar 演示页</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", "Microsoft YaHei", sans-serif; color: #101828; background: #f8fafc; }
+  .nav { display: flex; justify-content: space-between; align-items: center; padding: 18px 56px; background: #fff; border-bottom: 1px solid #e5e7eb; }
+  .nav strong { font-size: 18px; letter-spacing: -.02em; }
+  .nav nav { display: flex; gap: 24px; color: #475467; font-size: 14px; }
+  main { max-width: 1040px; margin: 0 auto; padding: 56px 32px 120px; }
+  .hero { display: grid; grid-template-columns: 1.2fr .8fr; gap: 48px; align-items: center; }
+  .eyebrow { display: inline-flex; padding: 5px 10px; border-radius: 999px; background: #e0ecff; color: #1d4ed8; font-size: 12px; font-weight: 700; }
+  h1 { font-size: 48px; line-height: 1.08; letter-spacing: -.04em; margin: 18px 0 16px; }
+  .lead { font-size: 17px; line-height: 1.7; color: #475467; margin: 0 0 26px; max-width: 560px; }
+  .actions { display: flex; gap: 12px; }
+  button { font: inherit; border-radius: 10px; padding: 12px 18px; border: 1px solid #d0d5dd; background: #fff; cursor: pointer; font-weight: 600; }
+  button.primary { background: #2563eb; color: #fff; border-color: #2563eb; }
+  button.primary:hover { background: #1d4ed8; }
+  .visual { height: 260px; border-radius: 24px; background: radial-gradient(circle at 20% 20%, #bfdbfe, transparent 55%), linear-gradient(135deg, #1d4ed8, #0f172a); box-shadow: 0 24px 50px rgba(15, 23, 42, .18); position: relative; overflow: hidden; }
+  .visual::after { content: ""; position: absolute; inset: 32px; border: 1px solid rgba(255,255,255,.25); border-radius: 16px; }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 48px; }
+  .card { background: #fff; border: 1px solid #e5e7eb; border-radius: 16px; padding: 20px; }
+  .card h2 { margin: 0 0 8px; font-size: 17px; }
+  .card p { margin: 0; color: #667085; font-size: 14px; line-height: 1.65; }
+  .note { margin-top: 28px; padding: 14px 16px; border-left: 3px solid #2563eb; background: #eff6ff; color: #1e3a8a; font-size: 14px; border-radius: 0 10px 10px 0; }
+  #click-log { position: fixed; left: 16px; bottom: 16px; background: #111827; color: #fff; padding: 6px 10px; border-radius: 8px; font-size: 12px; }
+</style>
+</head>
+<body style="min-height: 1600px">
+  <header class="nav"><strong>Northstar</strong><nav><span>产品</span><span>价格</span><span>文档</span></nav></header>
+  <main>
+    <section class="hero">
+      <div>
+        <span class="eyebrow">团队知识库</span>
+        <h1 id="headline">让团队的知识真正流动起来</h1>
+        <p class="lead" id="lead">把文档、决策和项目上下文放在一个地方，让每个人都能快速找到答案，而不是在聊天记录里翻找。</p>
+        <div class="actions">
+          <button id="cta" class="primary">免费试用</button>
+          <button id="secondary">预约演示</button>
+        </div>
+      </div>
+      <div class="visual" id="visual" aria-label="产品界面预览"></div>
+    </section>
+    <section class="cards">
+      <div class="card" id="card1"><h2>统一知识库</h2><p>文档、表格和项目资料集中管理，搜索一下就能找到。</p></div>
+      <div class="card" id="card2"><h2>协作评审</h2><p>在内容上直接评论和确认，减少来回同步的成本。</p></div>
+      <div class="card" id="card3"><h2>权限可控</h2><p>按空间和成员设置访问范围，敏感内容不外泄。</p></div>
+    </section>
+    <p class="note" id="note">提示：按住空格可以临时操作页面；松开后继续标注。</p>
+  </main>
+  <div id="click-log">点击次数 0</div>
+  <script>
+    let clicks = 0;
+    document.getElementById('cta').addEventListener('click', () => {
+      clicks += 1;
+      document.getElementById('click-log').textContent = '点击次数 ' + clicks;
+    });
+  </script>
+</body>
+</html>
